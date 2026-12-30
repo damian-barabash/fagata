@@ -1,0 +1,39 @@
+* { box-sizing: border-box; margin: 0; }
+html, body, #root { height: 100%; }
+body { overflow: hidden; font-family: "Krona One", sans-serif; color: #fff; background: linear-gradient(#ffa6e2, #e5108f); }
+main { position: fixed; inset: 0; }
+
+/* Plakat zawsze widać w całości; wolne miejsce wypełnia gradient w jego kolorach. */
+.cover {
+  --r: 1.5; --over: 1.12;
+  --w: min(100vw, 100svh * var(--r) * var(--over)); --h: calc(var(--w) / var(--r));
+  position: absolute; inset: 0; overflow: hidden; animation: show .35s ease-out;
+  background: linear-gradient(#fca2e0, #fb7fd0 calc(var(--h) * .25), #f546b2 calc(var(--h) * .5), #da1080 calc(var(--h) * .75), #e0067c var(--h));
+}
+.front {
+  position: absolute; display: block; width: var(--w); height: var(--h);
+  left: calc((100vw - var(--w)) / 2); top: min(0px, (100svh - var(--h)) / 2);
+  mask: linear-gradient(90deg, #0000, #000 7% 93%, #0000), linear-gradient(#000 88%, #0000); mask-composite: intersect;
+}
+.klub { --r: 1.909; --over: 1; }
+@media (max-aspect-ratio: 4/5) { .cover { --r: .5631; --over: 1; } }
+@media (min-aspect-ratio: 3/5) and (max-aspect-ratio: 4/5) { .front { mask: linear-gradient(90deg, #0000, #000 5.5% 94.5%, #0000), linear-gradient(#000 88%, #0000); mask-composite: intersect; } }
+@media (max-aspect-ratio: 3/5) { .front { mask: linear-gradient(#000 90%, #0000); } }
+@media (min-aspect-ratio: 4/5) and (max-aspect-ratio: 5/4) { .bristol { --r: 1; --over: 1; } }
+@media (min-aspect-ratio: 21/10) { .bristol { --r: 2.995; --over: 1; } }
+
+.panel {
+  position: absolute; inset: auto 0 0; padding: 40px 24px calc(14px + env(safe-area-inset-bottom));
+  display: grid; justify-items: center; gap: 9px; text-align: center;
+  background: linear-gradient(#a3005f00, #a3005fd9 60%);
+}
+.panel p { font-size: clamp(13px, 1.1vw, 20px); letter-spacing: .02em; }
+.bar { width: clamp(240px, 20vw, 380px); height: 4px; border-radius: 4px; background: #ffffff4d; overflow: hidden; }
+.bar i { display: block; height: 100%; border-radius: 4px; background: #fff; transform-origin: 0 50%; animation: fill 2.2s cubic-bezier(.3, .1, .3, 1) both; }
+.panel nav { display: flex; gap: 4px 20px; flex-wrap: wrap; justify-content: center; font-size: clamp(11px, .75vw, 14px); }
+.panel a { white-space: nowrap; color: #fff; text-underline-offset: 3px; padding: 5px 0; }
+.panel a:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+@media (max-height: 460px) { .panel { padding-top: 24px; gap: 5px; } .panel p { font-size: 11px; } }
+@keyframes show { from { opacity: 0; } }
+@keyframes fill { from { transform: scaleX(0); } }
+@media (prefers-reduced-motion: reduce) { .cover { animation: none; } }
