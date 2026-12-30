@@ -64,8 +64,9 @@ label input, label select { width: 100%; }
 .list .meter { grid-column: 1 / -1; height: 3px; }
 .list .mute { margin-top: 16px; }
 
-.ips { margin-top: 12px; }
-.ips button { width: 100%; background: none; display: grid; grid-template-columns: minmax(130px, auto) minmax(0, 1fr) auto; gap: 14px; text-align: left; padding: 7px 0; border: 0; border-top: 1px solid var(--line); border-radius: 0; }
+.e .head { margin-bottom: 12px; }
+.ips { margin: 0 -10px; }
+.ips button { width: 100%; background: none; display: grid; grid-template-columns: minmax(130px, auto) minmax(0, 1fr) auto; gap: 14px; text-align: left; padding: 7px 10px; border: 0; border-top: 1px solid var(--line); border-radius: 0; }
 .ips button:hover { background: #29292c; }
 .ips b { font-weight: 500; overflow-wrap: anywhere; white-space: normal; } .ips span { color: var(--mute); overflow: hidden; text-overflow: ellipsis; }
 
@@ -78,7 +79,9 @@ label input, label select { width: 100%; }
 
 .note { margin-bottom: 12px; }
 .log input { width: 250px; }
-.scroll { overflow-x: auto; }
+.scroll { overflow-x: auto; margin: 0 -10px; }
+.scroll .mute { padding: 0 10px; }
+th:first-child, td:first-child { padding-left: 10px !important; }
 table { width: 100%; border-collapse: collapse; font-size: 12px; font-variant-numeric: tabular-nums; }
 th { text-align: left; font-weight: 400; color: var(--mute); padding: 8px 14px 8px 0; }
 td { border-top: 1px solid var(--line); padding: 5px 14px 5px 0; white-space: nowrap; }

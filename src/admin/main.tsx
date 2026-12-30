@@ -206,9 +206,9 @@ function Dashboard({ onOut }: { onOut: () => void }) {
             <Chart series={s.series} hourly={hourly} />
           </section>
           <section className="card e">
-            <h2>Najaktywniejsze adresy IP</h2>
+            <div className="head"><h2>Najaktywniejsze adresy IP</h2><span className="mute">boty / wszystkie</span></div>
             {!s.top_ips.length && <p className="mute">Brak wejść w tym okresie.</p>}
-            <ol className="ips">{s.top_ips.map((x) => <li key={x.ip}><button onClick={() => showIp(x.ip)}><b>{x.ip}</b><span>{[x.cc, x.isp].filter(Boolean).join(", ") || "Ustalanie operatora"}</span><em title="Boty / wszystkie wejścia">{num(x.b)} / {num(x.n)}</em></button></li>)}</ol>
+            <ol className="ips">{s.top_ips.map((x) => <li key={x.ip}><button onClick={() => showIp(x.ip)}><b>{x.ip}</b><span>{[x.cc, x.isp].filter(Boolean).join(", ") || "Ustalanie operatora"}</span><em>{num(x.b)} / {num(x.n)}</em></button></li>)}</ol>
           </section>
           <Ring s={s} />
           <List title="Kraje" rows={s.countries} total={s.total} name={country} />
